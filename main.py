@@ -29,6 +29,11 @@ def emit() -> int:
     if len(text) > MAX_CHARS:
         print(f"line runs {len(text)} chars; cap is {MAX_CHARS}", file=sys.stderr)
         return 1
+    if not text.endswith("."):
+        # An agent that truncates its own apology mid-thought has
+        # learned nothing from the context incident it describes.
+        print("excuse must end with a full stop", file=sys.stderr)
+        return 1
 
     destination = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(destination, exist_ok=True)
